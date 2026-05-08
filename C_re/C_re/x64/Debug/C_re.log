@@ -1,0 +1,12 @@
+﻿  contact.c
+D:\code\zzs\C_re\C_re\contact.c(37,8): warning C4477: “scanf”: 格式字符串“%s”需要类型“char *”的参数，但可变参数 1 拥有了类型“int *”
+D:\code\zzs\C_re\C_re\contact.c(53,12): warning C4013: “strcmp”未定义；假设外部返回 int
+D:\code\zzs\C_re\C_re\contact.c(138,11): warning C4477: “scanf”: 格式字符串“%s”需要类型“char *”的参数，但可变参数 1 拥有了类型“int *”
+D:\code\zzs\C_re\C_re\contact.c(160,10): warning C4477: “printf”: 格式字符串“%-4s”需要类型“char *”的参数，但可变参数 3 拥有了类型“int”
+D:\code\zzs\C_re\C_re\contact.c(160,10): warning C4313: "printf": 格式字符串中的 "%s" 与类型为 "int" 的参数 3 冲突
+  RE.c
+  SL.c
+D:\code\zzs\C_re\C_re\SL.c(25,10): warning C4477: “printf”: 格式字符串“%d”需要类型“int”的参数，但可变参数 1 拥有了类型“SLDATATYPE”
+D:\code\zzs\C_re\C_re\SL.c(87,11): warning C4267: “=”: 从“size_t”转换到“int”，可能丢失数据
+  正在生成代码...
+  C_re.vcxproj -> D:\code\zzs\C_re\x64\Debug\C_re.exe
