@@ -130,10 +130,12 @@
     <ClCompile Include="contact.c" />
     <ClCompile Include="RE.c" />
     <ClCompile Include="SL.c" />
+    <ClCompile Include="SLT.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="contact.h" />
     <ClInclude Include="SL.h" />
+    <ClInclude Include="SLT.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

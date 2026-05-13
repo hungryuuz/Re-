@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <assert.h>
 
+typedef int* int_ptr;
+
 typedef int SLTDataType;
 
 typedef struct SLlistNode
