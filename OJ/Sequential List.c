@@ -159,3 +159,38 @@ struct ListNode *getIntersectionNode(struct ListNode *headA, struct ListNode *he
     }
     return NULL;
 }
+
+//链表分割 https://leetcode.cn/problems/partition-list/description/
+/*
+struct ListNode {
+    int val;
+    struct ListNode *next;
+    ListNode(int x) : val(x), next(NULL) {}
+};*/
+class Partition {
+public:
+    ListNode* partition(ListNode* pHead, int x) {
+        struct ListNode lesshead = (0, NULL);
+        struct ListNode greathead = (0, NULL);
+        struct ListNode *lesstail = &lesshead;
+        struct ListNode *greattail = &greathead;
+        struct ListNode *cur = pHead;
+        while (cur)
+        {
+            if (cur->val < x)
+            {
+                lesstail->next = cur;
+                lesstail = lesstail->next;
+            }
+            else {
+            greattail->next = cur;
+            greattail = greattail->next;
+            }
+            cur = cur->next;
+        }
+        lesstail->next = greathead.next;
+        //最后一个节点的next要置空，否则会形成环
+        greattail->next = NULL;
+        return lesshead.next;
+    }
+};
