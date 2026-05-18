@@ -109,6 +109,46 @@ int kthToLast(struct ListNode* head, int k) {
     return slow->val;
 }
 
+//删除链表的倒数第N个节点 https://leetcode.cn/problems/remove-nth-node-from-end-of-list/description/
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
+    struct ListNode *fast = head;
+    struct ListNode *del = head;
+    if (head == NULL || head->next == NULL)
+    {
+        return NULL;
+    }
+    while (n--)
+    {
+        fast = fast->next;
+    }
+   
+    struct ListNode dummy;
+    dummy.next = head;
+    struct ListNode *prev = &dummy;
+    if (fast == NULL)
+    {
+        struct ListNode *newhead = head->next;
+        free(head);
+        return newhead;
+    }
+    while (fast)
+    {
+        fast = fast->next;
+        prev = del;
+        del = del->next;
+    }
+    prev->next = del->next;
+    free(del);
+    return dummy.next;
+}
+
 
 //链表相交 https://leetcode.cn/problems/intersection-of-two-linked-lists/description/
 /**
@@ -254,4 +294,146 @@ struct ListNode *detectCycle(struct ListNode *head) {
         meet = meet->next;
     }
     return NULL;
+}
+
+//复制带随机指针的链表 https://leetcode.cn/problems/copy-list-with-random-pointer/description/
+/**
+ * Definition for a Node.
+ * struct Node {
+ *     int val;
+ *     struct Node *next;
+ *     struct Node *random;
+ * };
+ */
+
+struct Node* SLTBuyNode(int x)
+{
+    struct Node *node = (struct Node*)malloc(sizeof(struct Node));
+    node->next = NULL;
+    node->val = x;
+    node->random = NULL;
+    return node;
+}
+
+struct Node* copyRandomList(struct Node* head) {
+	struct Node *OSLT = head;
+    if (head == NULL)
+    {
+        return NULL; 
+    }
+    while (OSLT)
+    {
+        struct Node *copy = SLTBuyNode(OSLT->val);
+        copy->next = OSLT->next;
+        OSLT->next = copy;
+        OSLT = copy->next;
+    }
+    struct Node *cur = head;
+    while (cur)
+    {
+        struct Node *copy = cur->next;
+        if (cur->random != NULL)
+        {
+            copy->random = cur->random->next;
+        }
+        cur = copy->next;
+    }
+	struct Node *ret = head->next;
+    cur = head;
+    while (cur)
+    {
+        struct Node *CSLT = cur->next;
+        cur->next = CSLT->next;
+        if (CSLT->next)
+        {
+            CSLT->next = CSLT->next->next;
+        }
+        cur = cur->next;
+    }
+    return ret;
+}
+
+//两数相加 https://leetcode.cn/problems/add-two-numbers/description/
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* addTwoNumbers(struct ListNode* l1, struct ListNode* l2) {
+        struct ListNode *head = NULL, *tail = NULL;
+        int carry = 0;
+        while (l1 || l2)
+        {
+            int n1 = l1 ? l1->val : 0;
+            int n2 = l2 ? l2->val : 0;
+            if (n1 + n2 + carry >= 10)
+            {
+                carry = 1;
+            }
+            else
+            {
+                carry = 0;
+            }
+            int sum = n1 + n2 + carry;
+            if (head == NULL)
+            {
+                head = tail = (struct ListNode*)malloc(sizof(struct ListNode));
+                tail->val = sum % 10;
+                tail->next = NULL;
+            }
+            else
+            {
+                tail->next = (struct ListNode*)malloc(sizeof(struct ListNode));
+                tail = tail->next;
+                tail->val = sum % 10;
+            }
+            carry = sum / 10;
+            if (l1)
+            {
+                l1 = l1->next;
+            }
+            if (l2)
+            {
+                l2 = l2->next;
+            }
+        }
+        if (carry)
+        {
+            tail->next = (struct ListNode*)malloc(sizeof(struct ListNode));
+            tail = tail->next;
+            tail->val = 1;
+            tail->next = NULL;
+        }      
+        return head;
+}
+
+//两两交换链表中的节点 https://leetcode.cn/problems/swap-nodes-in-pairs/description/
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* swapPairs(struct ListNode* head) {
+   
+    if (head == NULL || head->next == NULL)
+    {
+        return head;
+    }
+    struct ListNode dummy;
+    dummy.next = head;
+    struct ListNode *prev = &dummy;
+    while (prev->next && prev->next->next)
+    {
+        struct ListNode *first = prev->next;
+        struct ListNode *second = first->next;
+        first->next = second->next;
+        second->next = first;
+        prev->next = second;
+        prev = first;
+    }
+    return dummy.next;
 }
