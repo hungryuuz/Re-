@@ -437,3 +437,86 @@ struct ListNode* swapPairs(struct ListNode* head) {
     }
     return dummy.next;
 }
+
+//旋转链表 https://leetcode.cn/problems/rotate-list/description/
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* rotateRight(struct ListNode* head, int k) {
+    if (head == NULL || head->next == NULL || k == 0)
+    {
+        return head;
+    }
+    int lenght = 0;
+    struct ListNode *cur = head;
+    while (cur)
+    {
+        cur = cur->next;
+        ++lenght;
+    }
+    k = k % lenght;
+    if (k == 0)
+    {
+        return head;
+    }
+    int move = lenght - k;
+    struct ListNode *newtail = head;
+    struct ListNode *newhead = head;
+    while (move--)
+    {
+        newhead = newhead->next;
+    }
+    struct ListNode *link = newhead;
+    while (newtail->next != newhead)
+    {
+        newtail = newtail->next;
+    }
+    newtail->next = NULL;
+    while (link->next)
+    {
+        link = link->next;
+    }
+    link->next = head;
+    return newhead;
+}
+
+//删除排序链表中的重复元素 https://leetcode.cn/problems/remove-duplicates-from-sorted-list/description/
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* deleteDuplicates(struct ListNode* head) {
+    struct ListNode dummy;
+    dummy.next = head;
+    struct ListNode *prev = &dummy;
+    struct ListNode *cur = head;
+    while(cur && cur->next)
+    {
+        if(cur->val == cur->next->val)
+        {
+            int delval = cur->val;
+            struct ListNode *del;
+            while (cur && cur->val == delval)
+            {
+                del = cur;
+                cur = cur->next;
+                free(del);
+            }
+            prev->next = cur;
+        }
+        else
+        {
+            prev = cur;
+            cur = cur->next;
+        }
+    }
+    return dummy.next;
+}
+
