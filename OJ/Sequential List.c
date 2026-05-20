@@ -484,7 +484,39 @@ struct ListNode* rotateRight(struct ListNode* head, int k) {
     return newhead;
 }
 
-//删除排序链表中的重复元素 https://leetcode.cn/problems/remove-duplicates-from-sorted-list/description/
+//删除链表中的重复元素 https://leetcode.cn/problems/remove-duplicates-from-sorted-list/description/
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* deleteDuplicates(struct ListNode* head) {
+    if (head == NULL || head->next == NULL)
+    {
+        return head;
+    }
+    struct ListNode *cur = head;
+    struct ListNode *del = cur->next;
+    while(del)
+    {
+        while(del->val == cur->val)
+        {
+            cur->next = del->next;
+            free(del);
+            del = cur->next;
+            if(del == NULL)
+                break;
+        }
+        cur = cur->next;
+        if(cur != NULL)
+            del = cur->next;
+    }
+    return head;
+}
+
+//删除链表中的重复元素 II https://leetcode.cn/problems/remove-duplicates-from-sorted-list-ii/description/
 /**
  * Definition for singly-linked list.
  * struct ListNode {
@@ -519,4 +551,34 @@ struct ListNode* deleteDuplicates(struct ListNode* head) {
     }
     return dummy.next;
 }
+
+//反转链表 II https://leetcode.cn/problems/reverse-linked-list-ii/description/
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* reverseBetween(struct ListNode* head, int left, int right) {
+    if (head == NULL || head->next == NULL)
+    return head;
+    struct ListNode dummy;
+    dummy.next = head;
+    struct ListNode *prev = &dummy;
+    for (int i = 1; i < left; i++)
+    {
+        prev = prev->next;
+    }
+    struct ListNode *node = prev->next;
+    for (int i = left; i < right; i++)
+    {
+        struct ListNode *next = node->next;
+        node->next = next->next;
+        next->next = prev->next;
+        prev->next = next;
+    }
+    return dummy.next;
+}
+
 
